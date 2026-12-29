@@ -16,6 +16,18 @@ test("vs-specialty names Fieldproxy guided blocking and the depth/self-serve wed
  assert.ok(h.includes("57 sourced jurisdiction packs")&&h.includes("self-serve"));
  assert.ok(h.includes("no customers yet"));
 });
+test("TradesBinder named honestly; no blanket pack-verification claim (2026-12-29)",()=>{
+ const comp=read("docs/COMPETITORS.md"),pr=read("docs/PRICING.md"),g=read("docs/GTM_WEDGE.md"),vs=read("site/vs-specialty.html");
+ for(const [n,d] of [["COMPETITORS",comp],["PRICING",pr],["GTM_WEDGE",g],["vs-specialty",vs]]){
+  assert.ok(d.includes("TradesBinder"),n+" names TradesBinder");
+  assert.ok(d.includes("$9")&&d.includes("$49"),n+" carries TradesBinder $9-$49 anchor");
+  assert.ok(!/57 (packs? )?(primary[- ]verified|content[- ]verified)/i.test(d),n+" no blanket 57-pack verification claim");
+  for(const b of BANNED)assert.ok(!b.test(d),n+" banned claim "+b);
+ }
+ assert.ok(comp.includes("no 57 state/local")||comp.includes("Not shown on pages read"));
+ assert.ok(vs.includes("host tier only")&&vs.includes("24/57 dated content-verified"));
+ assert.ok(/hypothes/i.test(pr)&&/zero customer/i.test(pr));
+});
 test("COMPETITORS.md records Fieldproxy and retires the only-clock wedge",()=>{
  const d=read("docs/COMPETITORS.md");
  assert.ok(d.includes("Fieldproxy")&&d.includes("2026-12-27"));

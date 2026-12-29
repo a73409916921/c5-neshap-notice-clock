@@ -7,6 +7,14 @@ is superseded: never claim C5 is the only computed notice clock. Revised
 wedge: 57 sourced jurisdiction packs + amendment/revision math, self-serve
 access, and small-firm price, vs Fieldproxy's guided enterprise FSM.
 Pricing/WTP remain hypotheses; no customer evidence yet.
+Addendum (2026-12-29): TradesBinder (own site, docs/COMPETITORS.md
+section 7) sells self-serve federal abatement recordkeeping + due
+dates at $9/$24/$49/$74 per month company-wide, with 30 sourced
+federal rules and save checks but no 57 state/local packs or amendment
+fee/deadline recomputation shown. "Small-firm price" is therefore a
+wedge only vs Fieldproxy; vs TradesBinder C5 must earn a premium for
+state/local math. Message unchanged; price story must answer
+"why not $9-$49 TradesBinder?" in one sentence.
 Source: deep research report (research_notes/niche-compliance-market-research-20261222-1905).
 ICP: small abatement/demo firms (est. 4-7k addressable), esp. ~1,500 multi-state/high-volume
 filing ≥4 notices/mo. Message: "a late/wrong notice idles a crew — protect the start date"

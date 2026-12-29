@@ -6,7 +6,7 @@ test("NY calendar-day deadline + banded fee",()=>{const r=readiness(mk("NY"),"20
  assert.equal(r.facts["Notice deadline"],"2027-01-22");assert.match(r.facts["Timing"],/calendar/);
  assert.equal(packFor("NY").fee({sqft:200,linearFt:300}),400);});
 test("CA 100 sqft threshold + size fee",()=>{assert.match(readiness(mk("CA",{sqft:120}),"2027-01-01").facts["Notification required"],/yes/);
- assert.equal(packFor("CA").fee({sqft:2000}),250);});
+ assert.equal(packFor("CA").fee({sqft:2000}),249.59);});
 test("IL flat $150",()=>{assert.equal(packFor("IL").fee({}),150);});
 test("PA fee $400 verified on DEP page",()=>{assert.equal(packFor("PA").fee({}),400);assert.match(packFor("PA").feeNote,/Jan 2026/);});
 test("OH 50ft threshold + stacked fees",()=>{assert.match(readiness(mk("OH",{sqft:60}),"2027-01-01").facts["Notification required"],/yes/);

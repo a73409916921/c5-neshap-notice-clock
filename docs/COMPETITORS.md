@@ -54,7 +54,28 @@ $7,500–$25,000+ setup. No asbestos customer, 50-state lead-time library, or
 self-serve asbestos calculator found on its own site.
 Gap: guided/enterprise, not self-serve; per-state pack depth not published.
 
-## C5 wedge (revised 2026-12-28)
+## 7. TradesBinder — self-serve federal recordkeeping (own site, 2026-12-29)
+Own pricing/abatement pages (tradesbinder.com/pricing,
+tradesbinder.com/abatement-projects, read 2026-12-29): Free $0 / Solo
+$9 / Crew $24 / Company $49 / All-Access $74 per month, per trade,
+company-wide up to 50 people, self-serve with free tier. Abatement
+trade: 30 sourced federal rules with dated checks (read on/after
+2026-11-14, Cornell LII host), due-date counting (refresher/re-cert,
+waste-record chase, retention), save-time warns/stops on some record
+rules (not dispatch-blocking), Monday overdue/due-in-30-days email,
+records incl. original/revised NESHAP notice. Not shown on pages read
+(absence on page is not proof of absence in product): 57 state/local
+rule packs, per-state thresholds/fees/timing variants, amendment
+fee/deadline recomputation, dispatch-blocking, portal auto-filing,
+customer counts. Its demand evidence is as unproven as C5's.
+Gap: federal recordkeeping depth, not state/local notice computation.
+Price consequence: C5 is cheap only vs Fieldproxy; vs TradesBinder,
+$29/project and $149/firm/mo are a 3-16x premium that must be earned
+by state/local threshold, fee, and amendment math. Hypothesis, zero
+customers. Full analysis: goals round-5 files
+tradesbinder-c5-pricing-response-2026-12-29.md.
+
+## C5 wedge (revised 2026-12-28; TradesBinder price note 2026-12-29)
 Fieldproxy already computes a NESHAP/state/city notice clock, so any "only
 computed clock" claim is dead and must not be used. In sources checked
 2026-12-22 nobody in sections 1–5 published per-state notification logic;
@@ -62,7 +83,9 @@ Fieldproxy (own site, checked 2026-12-27) markets guided notice blocking
 without a published state-pack library. C5's wedge is depth and access:
 57 sourced jurisdiction packs (thresholds, working/calendar-day timing,
 fees, revision/amendment triggers) + reminder clock + revision/form
-packets, self-serve, priced per firm/project for small firms. Widen
+packets, self-serve, priced per firm/project for small firms — a price wedge
+only vs Fieldproxy, since TradesBinder (section 7) is cheaper
+self-serve federal recordkeeping at $9-$49/mo. Widen
 pack/amendment depth and self-serve access, not "only clock" claims.
 Pricing is a hypothesis; no customer evidence yet.
 

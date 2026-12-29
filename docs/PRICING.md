@@ -1,4 +1,18 @@
-# Pricing research (2026-12-22, public sources, no contact; Fieldproxy update 2026-12-28)
+# Pricing research (2026-12-22, public sources, no contact; Fieldproxy update 2026-12-28; TradesBinder update 2026-12-29)
+
+## Update 2026-12-29 — TradesBinder anchor (supersedes "cheap self-serve")
+TradesBinder (own site, docs/COMPETITORS.md section 7) publishes
+$9/$24/$49/$74 per month company-wide for self-serve federal abatement
+recordkeeping + due dates. C5 $149/firm/mo = 3.0x its Company tier,
+6.2x Crew, 16.6x Solo; one $29 project costs more than a month of
+Solo/Crew. That does not validate or kill the $29/$79/$149 hypotheses
+— TradesBinder shows no 57 state/local packs or amendment fee/deadline
+recomputation — but the deciding metric is now whether firms pay the
+premium specifically for state/local threshold, fee, and amendment
+computation. Candidate arms (hypotheses): $29 as state-specific notice
+audit; founding tier anchored at/below $49; free first project as
+jurisdiction check. Do not change published prices on analysis alone.
+Pricing/WTP remain hypotheses; zero customer evidence.
 
 ## Update 2026-12-28 — Fieldproxy anchor
 Fieldproxy (primary-verified 2026-12-27, docs/COMPETITORS.md §6) publishes
