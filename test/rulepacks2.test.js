@@ -1,0 +1,66 @@
+import test from "node:test";import assert from "node:assert";
+import {readiness,formPacket} from "../src/logic.js";
+import {packFor} from "../src/rules.js";
+const mk=(state,meta={})=>({id:"x",name:"P",meta:{state,kind:"renovation",sqft:200,linearFt:0,startDate:"2027-02-01",...meta},checklist:{survey:true,notice:true,quantities:true,workplan:true,disposal:true},records:[]});
+test("NY calendar-day deadline + banded fee",()=>{const r=readiness(mk("NY"),"2027-01-01");
+ assert.equal(r.facts["Notice deadline"],"2027-01-22");assert.match(r.facts["Timing"],/calendar/);
+ assert.equal(packFor("NY").fee({sqft:200,linearFt:300}),400);});
+test("CA 100 sqft threshold + size fee",()=>{assert.match(readiness(mk("CA",{sqft:120}),"2027-01-01").facts["Notification required"],/yes/);
+ assert.equal(packFor("CA").fee({sqft:2000}),250);});
+test("IL flat $150",()=>{assert.equal(packFor("IL").fee({}),150);});
+test("PA fee $400 verified on DEP page",()=>{assert.equal(packFor("PA").fee({}),400);assert.match(packFor("PA").feeNote,/Jan 2026/);});
+test("OH 50ft threshold + stacked fees",()=>{assert.match(readiness(mk("OH",{sqft:60}),"2027-01-01").facts["Notification required"],/yes/);
+ assert.equal(packFor("OH").fee({sqft:200,linearFt:0,kind:"renovation"}),65+75+12);});
+test("AZ no state fee",()=>{assert.equal(packFor("AZ").fee({}),0);});
+test("GA 10ft threshold + per-foot fee, demo free",()=>{assert.match(readiness(mk("GA",{sqft:20}),"2027-01-01").facts["Notification required"],/yes/);
+ assert.equal(packFor("GA").fee({sqft:500,linearFt:0,kind:"renovation"}),50);
+ assert.equal(packFor("GA").fee({kind:"demolition"}),0);});
+test("form packets exist for new packs",()=>{for(const st of ["NY","CA","IL","PA","OH","AZ","GA"])
+ assert.ok(formPacket(mk(st),"2027-01-01").length>100,st);});
+test("NJ 10 calendar, $200, 3ft",()=>{assert.equal(packFor("NJ").fee({}),200);
+ assert.match(readiness(mk("NJ",{sqft:10}),"2027-01-01").facts["Notification required"],/yes/);});
+test("VA 20 calendar, tiered fee",()=>{const r=readiness(mk("VA"),"2027-01-01");
+ assert.equal(r.facts["Notice deadline"],"2027-01-12");assert.equal(packFor("VA").fee({sqft:200,kind:"renovation"}),160);});
+test("NC per-foot fee + form",()=>{assert.equal(packFor("NC").fee({sqft:200,linearFt:0}),20);
+ assert.ok(formPacket(mk("NC"),"2027-01-01").includes("3768"));});
+test("MI/WI/MO/IN fees",()=>{assert.equal(packFor("MI").fee({}),100);
+ assert.equal(packFor("WI").fee({sqft:200}),400);assert.equal(packFor("WI").fee({sqft:10}),135);
+ assert.equal(packFor("MO").fee({sqft:160}),200);assert.equal(packFor("IN").fee({sqft:2000,kind:"renovation"}),150);});
+test("MN fee verify-flagged",()=>{assert.equal(packFor("MN").fee({}),null);assert.match(packFor("MN").feeNote,/3%/);assert.equal(packFor("MO").fee({kind:"demolition"}),100);});
+test("CT/SC/TN/MD fees",()=>{assert.equal(packFor("CT").fee({kind:"demolition"}),50);
+ assert.equal(packFor("SC").fee({sqft:500,kind:"renovation"}),50);
+ assert.equal(packFor("TN").fee({}),0);assert.equal(packFor("MD").fee({}),0);
+ assert.equal(packFor("DE").fee({}),0);});
+import {revisionInfo} from "../src/logic.js";
+test("SC revision triggers at 5%, federal at 20%",()=>{
+ const e=(st)=>({name:"x",meta:{state:st,sqft:1060,originalSqft:1000,noticeDate:"2026-12-01"}});
+ assert.equal(revisionInfo(e("SC")).quantityTrigger,true);
+ assert.equal(revisionInfo(e("TX")).quantityTrigger,false);});
+test("OR/KS/OK fees",()=>{assert.equal(packFor("OR").fee({sqft:200}),550);
+ assert.equal(packFor("KS").fee({}),50);assert.equal(packFor("OK").fee({}),600);
+ assert.equal(packFor("KY").fee({}),0);assert.equal(packFor("AL").fee({}),0);});
+test("UT/NV/IA/AR fees",()=>{assert.equal(packFor("NV").fee({sqft:200}),400);
+ assert.equal(packFor("IA").fee({}),175);assert.equal(packFor("AR").fee({kind:"demolition",sqft:0}),0);
+ assert.equal(packFor("AR").fee({sqft:6000,kind:"renovation"}),375);assert.equal(packFor("NM").fee({}),0);});
+test("LA/WV/NE fees",()=>{assert.equal(packFor("LA").fee({}),73);
+ assert.equal(packFor("WV").fee({sqft:500}),300);assert.equal(packFor("NE").fee({sqft:200}),200);
+ assert.equal(packFor("MS").fee({}),0);assert.equal(packFor("ID").fee({}),0);});
+test("ME/NH/RI/VT/HI fees",()=>{assert.equal(packFor("ME").fee({sqft:200}),100);
+ assert.equal(packFor("NH").fee({sqft:200,noticeDate:"2026-06-01"}),450);assert.equal(packFor("RI").fee({sqft:160}),75);
+ assert.equal(packFor("VT").fee({sqft:500}),150);assert.equal(packFor("HI").fee({sqft:600}),225);});
+test("50-state coverage + MT fee",()=>{assert.equal(packFor("MT").fee({sqft:200}),150);
+ assert.equal(packFor("AK").fee({}),0);assert.equal(packFor("WY").anyAmount,true);});
+test("DE/KY no-fee verified",()=>{assert.equal(packFor("DE").fee({}),0);assert.equal(packFor("KY").fee({}),0);});
+test("calendar clocks VA20 ME10",()=>{assert.equal(packFor("VA").noticeWorkingDays,20);assert.equal(packFor("ME").noticeWorkingDays,10);});
+test("DC/PR/GU/VI packs",()=>{assert.equal(packFor("DC").fee({sqft:500}),641);
+ assert.equal(packFor("DC").fee({sqft:2000}),1122);assert.equal(packFor("PR").fee({}),0);});
+test("all packs complete: agency/citation/url/feeNote/form",async()=>{
+ const {RULE_PACKS}=await import("../src/rules.js");
+ const {formPacket}=await import("../src/logic.js");
+ for(const p of Object.values(RULE_PACKS)){
+  assert.ok(p.agency&&p.citation&&p.url&&p.feeNote,p.code);
+  const pkt=formPacket({name:"Audit",meta:{state:p.code,sqft:500,linearFt:500,startDate:"2027-03-01"}});
+  assert.ok(pkt&&pkt.length>50,p.code+" form packet");
+ }
+ assert.equal(Object.keys(RULE_PACKS).length,57);
+});

@@ -1,0 +1,8 @@
+name,state,license,source_url
+"Acme Abatement, LLC",wa,WA-123,https://example.gov/licenses
+Acme Abatement LLC,WA,WA-123,https://example.gov/licenses
+"Acme Abatement, LLC",WA,WA-123,https://example.gov/licenses
+Beta Demo,ny,,https://example.gov/ny
+,ZZ,,
+Gamma,Texas,,
+Delta,CA,CA-9,notaurl

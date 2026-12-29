@@ -1,0 +1,10 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {delaySimulation} from "../src/whatif.js";
+const db={entities:[{id:"a",name:"Soon",meta:{state:"TX",startDate:"2027-01-15",sqft:200},checklist:{}}]};
+test("delay worsens band + verdict",()=>{const r=delaySimulation(db,"2026-12-24",{days:14});
+ assert.equal(r.simulatedDate,"2027-01-07");assert.ok(r.rows[0].slackAfter<r.rows[0].slackBefore);});
+test("zero delay worsens nothing",()=>{const r=delaySimulation(db,"2026-12-24",{days:0});
+ assert.equal(r.worsenedCount,0);assert.match(r.verdict,/worsens no job/);});
+test("clamps + empty safe",()=>{assert.equal(delaySimulation({},"2026-12-24",{days:999}).delayDays,60);
+ assert.equal(delaySimulation({},"2026-12-24",{days:"x"}).delayDays,3);
+ assert.match(delaySimulation(db,"2026-12-24").note,/nothing sent/);});

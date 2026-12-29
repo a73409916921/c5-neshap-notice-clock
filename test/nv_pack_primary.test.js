@@ -1,0 +1,20 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import {packFor} from "../src/rules.js";
+import {packProvenanceReport} from "../src/pack_provenance.js";
+const nv=packFor("NV");
+test("NV primary source (dir.nv.gov NAC 618.954, verified 2026-12-28)",()=>{
+ assert.match(nv.url,/^https:\/\/dir\.nv\.gov\//);
+ assert.equal(nv.timing,"calendar"); assert.equal(nv.noticeWorkingDays,10);
+ assert.equal(nv.fee({sqft:100}),100); assert.equal(nv.fee({sqft:200}),400);
+ assert.equal(nv.fee({linearFt:3000}),1000); assert.equal(nv.fee({sqft:160}),100);
+ assert.equal(nv.fee({spotRepair:true,sqft:50}),0);
+ assert.equal(nv.fee({sqft:2000,ownerFeesPaidYtd:2000}),0);
+ assert.equal(nv.fee({sqft:2000,ownerFeesPaidYtd:1900}),100);
+ assert.match(nv.notes,/RECEIVED >=10 CALENDAR days/);
+ assert.match(nv.notes,/not complete until fee received/);
+ assert.match(nv.notes,/618\.960/); assert.match(nv.revisionNote,/within 24h/);
+ assert.match(nv.revisionNote,/postmarked <=48h/);
+ const r=packProvenanceReport();
+ assert.equal(r.counts["primary-gov"],57); assert.equal(r.counts["law-text"],0);
+ assert.equal(r.counts.secondary,0); assert.deepEqual(r.upgradeQueue,[]);
+ assert.match(r.verdict,/host tier only/);});

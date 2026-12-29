@@ -1,0 +1,3 @@
+# Waste-profile-pin gaps
+
+GET /api/waste-profile-pin-gaps?days=30 — starts with no waste profile reference (meta.wasteProfileRef) on record, filed first. Distinct from generator-pin gaps (who generated it), manifest-pin gaps (shipment number), and disposal-site-pin gaps (where it goes): receiving facilities typically approve a waste profile before accepting asbestos waste, and a notice without that reference cannot prove this waste stream was approved in advance. Daily-brief line + counts included. Read-only; window is a hypothesis. Pricing/WTP hypotheses only; no customer evidence; nobody contacted.

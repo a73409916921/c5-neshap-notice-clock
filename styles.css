@@ -1,0 +1,126 @@
+*{box-sizing:border-box}body{font-family:system-ui;margin:0;color:#17202a;background:#f6f8fa}
+header{background:#12314e;color:#fff;padding:48px 24px}header h1{margin:0 0 8px;font-size:40px}
+main{max-width:1080px;margin:0 auto;padding:24px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid #dde5ec;border-radius:12px;padding:16px;cursor:pointer}
+.badge{padding:2px 10px;border-radius:99px;font-size:13px;background:#e8eef5}
+.badge.blocked{background:#fbd9d9}.badge.ready{background:#d3ecd9}.badge.at-risk{background:#f7e7bd}
+label{display:block;margin:6px 0}input,select,button{padding:8px;border:1px solid #c4d0db;border-radius:8px}
+button{background:#12314e;color:#fff;cursor:pointer}table td{padding:3px 14px 3px 0}
+section{background:#fff;border:1px solid #dde5ec;border-radius:12px;padding:20px;margin:16px 0}
+.price{font-size:22px;font-weight:700}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+:focus-visible{outline:3px solid #b35c00;outline-offset:2px}
+.badge.blocked{background:#f3b8b8;color:#5f0f0f}.badge.ready{background:#b7dfc2;color:#0d3d1a}.badge.at-risk{background:#f2d98c;color:#4d3800}
+.card:focus-visible{outline:3px solid #b35c00}
+#error{background:#fdecec;border:1px solid #c0392b;color:#7b1414;padding:10px;border-radius:8px}
+.empty{border:1px dashed #8aa0b4;border-radius:12px;padding:20px;color:#33475b}
+
+/* Dark mode (toggle sets data-theme on <html>; default follows OS) */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="dark"] body{background:#0e141b;color:#e6edf3}
+:root[data-theme="dark"] section,:root[data-theme="dark"] .card{background:#16202b;border-color:#2a3a4a}
+:root[data-theme="dark"] header{background:#0a2236}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:#0e141b;color:#e6edf3;border-color:#2a3a4a}
+:root[data-theme="dark"] .badge{background:#243447;color:#e6edf3}
+:root[data-theme="dark"] .badge.blocked{background:#5f1d1d;color:#ffd7d7}
+:root[data-theme="dark"] .badge.ready{background:#14402a;color:#c9f2d8}
+:root[data-theme="dark"] .badge.at-risk{background:#54400e;color:#ffe9b0}
+:root[data-theme="dark"] #error{background:#4a1616;color:#ffd7d7}
+:root[data-theme="dark"] .empty{color:#b9c9d8;border-color:#2a3a4a}
+#theme-toggle{position:fixed;top:12px;right:12px;z-index:10}
+
+/* Print: portfolio dashboard + compliance report as clean paper */
+@media print{
+ #theme-toggle,button,.skip,#onboard{display:none!important}
+ body{background:#fff;color:#000}
+ header{background:#fff;color:#000;padding:12px 0}
+ main{max-width:none;padding:0}
+ section,.card{border:1px solid #999;break-inside:avoid;background:#fff}
+ a{color:#000;text-decoration:none}
+ .badge{border:1px solid #666;background:#fff!important;color:#000!important}
+ @page{margin:14mm}
+}
+
+/* Dark-mode coverage gaps: textarea, links, tables */
+:root[data-theme="dark"] textarea{background:#0e141b;color:#e6edf3;border-color:#2a3a4a}
+:root[data-theme="dark"] a{color:#8ec5ff}
+:root[data-theme="dark"] table{color:#e6edf3}
+
+/* Print must be light paper even when dark theme is active */
+@media print{
+ :root{color-scheme:light}
+ body,section,.card,li,td,th{color:#000!important}
+ section,.card{background:#fff!important}
+ header h1,header p{color:#000!important}
+}
+
+/* Portfolio badges + targeted print (dark-safe, light paper) */
+[data-badge]{padding:2px 10px;border-radius:99px;font-size:13px;background:#e8eef5}
+[data-badge="blocked"]{background:#f3b8b8;color:#5f0f0f}
+[data-badge="ready"]{background:#b7dfc2;color:#0d3d1a}
+[data-badge="at-risk"]{background:#f2d98c;color:#4d3800}
+:root[data-theme="dark"] [data-badge]{background:#243447;color:#e6edf3}
+:root[data-theme="dark"] [data-badge="blocked"]{background:#5f1d1d;color:#ffd7d7}
+:root[data-theme="dark"] [data-badge="ready"]{background:#14402a;color:#c9f2d8}
+:root[data-theme="dark"] [data-badge="at-risk"]{background:#54400e;color:#ffe9b0}
+@media print{
+ body[data-printing] header,body[data-printing] main>*{display:none!important}
+ body[data-printing="portfolio"] main>#portfolio,
+ body[data-printing="compliance-report"] main>#compliance-report{display:block!important}
+ #portfolio li,#compliance-report li{break-inside:avoid}
+ [data-badge]{border:1px solid #666;background:#fff!important;color:#000!important}
+}
+
+/* Print polish + Windows forced-colors */
+@media print{
+ #portfolio h2,#compliance-report h2{break-after:avoid;margin-top:0}
+ #portfolio ul,#compliance-report ul{margin:8px 0;padding-left:18px}
+}
+@media(forced-colors:active){
+ .badge,[data-badge]{border:1px solid CanvasText}
+ #theme-toggle,.print-section{forced-color-adjust:none}
+}
+
+/* Reduced motion + dark scrollbar */
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+:root[data-theme="dark"]{scrollbar-color:#2a3a4a #0e141b}
+@media print{#portfolio a,#compliance-report a{display:none!important}}
+
+@media print{
+ body[data-printing="protection-ledger"] main>#protection-ledger{display:block!important}
+ #protection-ledger h2{break-after:avoid;margin-top:0}
+ #protection-ledger a{display:none!important}
+}
+
+/* Ledger section dark + print polish */
+:root[data-theme="dark"] #protection-ledger{background:#101a24;border-color:#24384c}
+:root[data-theme="dark"] #ledger-line{color:#d7e6f5}
+@media print{#ledger-line{font-size:11pt;line-height:1.5;color:#000}}
+
+/* Ledger state list dark + print */
+:root[data-theme="dark"] #ledger-states li{color:#c9d9e8;border-color:#24384c}
+#ledger-states li{break-inside:avoid}
+@media print{#ledger-states{font-size:10.5pt;line-height:1.45;color:#000}}
+
+/* Ledger heads dark + print */
+:root[data-theme="dark"] #ledger-heads{color:#ffd9a8}
+#ledger-heads:empty{display:none}
+@media print{#ledger-heads{font-weight:600;color:#000;break-after:avoid}}
+
+/* Ledger months dark + print */
+:root[data-theme="dark"] #ledger-months li{color:#a8c8e8;border-color:#24384c}
+#ledger-months li{break-inside:avoid}
+@media print{#ledger-months{font-size:10.5pt;line-height:1.45;color:#000}}
+
+/* Ledger at-risk list dark + print */
+:root[data-theme="dark"] #ledger-atrisk li{color:#ffb3a8;border-color:#4c2a24}
+#ledger-atrisk li{break-inside:avoid;font-weight:600}
+@media print{#ledger-atrisk{font-size:10.5pt;color:#000}}
+
+/* Dark focus ring + print selection */
+:root[data-theme="dark"] :focus-visible{outline-color:#ffb35c}
+@media print{::selection{background:#ddd;color:#000}}
+
+/* Print: no scrollbars, expand clipped lists */
+@media print{*{scrollbar-width:none}*::-webkit-scrollbar{display:none}ul{overflow:visible!important;max-height:none!important}}

@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NESHAP Notice Clock</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2745%27 fill=%27%230f3d5c%27/%3E%3Cpath d=%27M50 25v25l18 12%27 stroke=%27%23ffb020%27 stroke-width=%278%27 fill=%27none%27/%3E%3C/svg%3E"><link rel="stylesheet" href="/styles.css"></head><body><button id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">🌙 Dark</button><a class="skip" href="#demo">Skip to demo</a>
+<header><h1>NESHAP Notice Clock</h1><p>Never idle a crew over a 10-working-day asbestos notice.</p><p>For Asbestos abatement & demolition firms (5–100 staff).</p><p class="price">$29/project or $149/firm/mo</p></header>
+<main>
+<section><h2>Why</h2><ul><li>Threshold check: 160 sq ft / 260 linear ft / 35 cu ft (40 CFR 61.145(a))</li>
+<li>Working-day countdown to the 10-working-day notice deadline (61.145(b)(3)(i))</li>
+<li>Revision alerts when quantities change 20% or more (61.145(b)(2))</li>
+<li>Filing-ready project packet export</li></ul><p>Rule packs: TX (25 TAC §296.251) · WA PSCAA (Reg III §4.03) · CO (Reg 8 Part B) · MA (310 CMR 7.15, ANF-001) · FL (62-257.301) · federal baseline. Applied in readiness + fee estimate.</p><p><small>40 CFR 61.145: written notice at least 10 working days before stripping/removal or site prep; thresholds 260 linear ft / 160 sq ft / 35 cu ft; update notice when quantity changes ≥20%. Emergency/ordered-demolition exceptions are narrow — verify with the delegated authority. Not legal advice.</small></p></section>
+<section id="onboard" aria-label="Getting started"><h2>Getting started (2 minutes)</h2>
+<ol><li>Add a project with its state (TX/WA/CO/MA/FL) and work start date.</li>
+<li>We compute the 10-working-day notice deadline, threshold, and filing fee for that jurisdiction.</li>
+<li>Work the checklist, add records, export the filing-ready packet.</li></ol>
+<button id="dismiss-onboard">Got it, hide this</button></section>
+<section id="firstrun" aria-label="First-run onboarding"><h2>First run</h2><ol id="steps">
+<li data-step="firm">Add firm info <input id="firm-name" aria-label="Firm name" placeholder="Firm name"></li>
+<li data-step="project">Add first project (state, start date, sq ft) — use the form below or CSV import</li>
+<li data-step="readiness">Run readiness — open the project card</li>
+<li data-step="reminders">Set reminders — check the reminders panel</li></ol>
+<button id="skip-onboard">Skip for now</button> <button id="resume-onboard" hidden>Resume setup</button>
+<h3>Import projects (CSV)</h3><p><a href="/api/import-template.csv">Download template</a></p>
+<label for="csv">Paste CSV</label><textarea id="csv" rows="4" cols="60"></textarea>
+<button id="preview-csv">Preview import</button> <button id="commit-csv">Import previewed rows</button>
+<pre id="import-out" aria-live="polite"></pre>
+<h3>Sample workspace</h3><button id="load-sample">Load sample projects (WA/NY/CA)</button> <button id="clear-sample">Clear samples</button></section>
+<section id="credentials" aria-label="Crew credentials"><h2>Crew credentials (compliance OS)</h2>
+<p>Annual refresher expiry for supervisors, workers and inspectors — an expired card idles a crew like a missed notice.</p>
+<ul id="cred-list"></ul>
+<form id="cred-form"><label>Name <input name="name" required></label>
+<label>Type <select name="type"><option>contractor-supervisor</option><option>worker</option><option>inspector</option><option>management-planner</option><option>project-designer</option><option>project-monitor</option></select></label>
+<label>Expires <input name="expires" type="date" required></label>
+<label>State <input name="state" maxlength="2" size="3"></label>
+<label>Owner <input name="owner" maxlength="120" placeholder="who books renewal"></label>
+<button>Add credential</button></form></section>
+<section id="manifests" aria-label="Waste manifests"><h2>Waste manifests (compliance OS)</h2>
+<p>Signed disposal-copy return tracking — operational target 35 days after shipment (verify per state/facility).</p>
+<ul id="man-list"></ul>
+<form id="man-form"><label>Project <input name="project" required></label>
+<label>Shipped <input name="shipped" type="date" required></label>
+<label>Facility <input name="facility"></label><button>Add shipment</button></form></section>
+<section id="closeouts" aria-label="Project closeout"><h2>Project closeout (compliance OS)</h2>
+<p>Notice, manifest, credentials, final inspection, records — a job isn't done until all five close.</p>
+<ul id="close-list"></ul></section>
+<section id="air" aria-label="Air monitoring"><h2>Air monitoring (compliance OS)</h2>
+<p>Clearance sample tracking; demo threshold 0.01 f/cc — verify per project spec/method.</p>
+<ul id="air-list"></ul></section>
+<section id="milestones" aria-label="Milestones"><h2>Project milestone calendar (compliance OS)</h2><ul id="ms-list"></ul></section>
+<section id="inspection-readiness" aria-label="Inspection readiness"><h2>Inspection readiness</h2><ul id="ir-list"></ul></section>
+<section id="permits" aria-label="Permits"><h2>Permit calendar (compliance OS)</h2><ul id="per-list"></ul></section>
+<section id="portfolio" aria-label="Compliance portfolio"><h2>Portfolio / multi-facility dashboard</h2><button type="button" class="print-section" data-print-target="portfolio">Print portfolio</button><ul id="portfolio-list"></ul></section>
+<section id="start-gate" aria-label="Start gate"><h2>Start gate</h2><p id="gate-line">Loading…</p><ul id="gate-actions"></ul><p><a href="/api/start-gate.csv">Download start-gate CSV</a></p></section>
+<section id="compliance-report" aria-label="Compliance report"><h2>Compliance report</h2><button type="button" class="print-section" data-print-target="compliance-report">Print report</button><p id="report-line">Loading…</p><ul id="report-actions"></ul><p><a href="/api/compliance-report?format=csv">Download report CSV</a></p></section>
+<section id="protection-ledger" aria-label="Schedule protection ledger"><h2>Schedule-protection ledger</h2><button type="button" class="print-section" data-print-target="protection-ledger">Print ledger</button><p id="ledger-line">Loading…</p><p id="ledger-heads"></p><ul id="ledger-states"></ul><ul id="ledger-months"></ul><ul id="ledger-atrisk"></ul><p><a href="/api/protection-ledger.csv">Download ledger CSV</a></p></section>
+<section id="dashboard" aria-label="Dashboard"><h2>Compliance dashboard</h2><p id="dash-line">Loading…</p></section>
+<section id="demo"><h2>Live demo</h2>
+<p><label for="q">Search</label> <input id="q" placeholder="Search projects"> <label for="status">Status</label> <select id="status"><option value="">all statuses</option>
+<option>ready</option><option>at-risk</option><option>blocked</option></select>
+<button id="reset">Reset demo data</button></p>
+<p role="alert" id="error" hidden></p>
+<p>Backup: <a href="/api/export">download JSON export</a> · <label for="import-file">import</label>
+<input id="import-file" type="file" accept="application/json"></p>
+<p id="summary"></p><div class="grid"><div id="list"></div><div id="detail"><p>Select a project.</p></div></div></section>
+<section><h2>Upcoming reminders</h2><div id="reminders"><p>Loading…</p></div></section>
+<section><h2>Add a project</h2><form id="add"><label>Name <input name="name" required></label><label>State (TX/WA/CO/MA/FL) <input name="state"></label><label>Client <input name="client" type="text"></label><label>Type (renovation/demolition) <input name="kind" type="text"></label><label>RACM sq ft <input name="sqft" type="number"></label><label>RACM linear ft (pipe) <input name="linearFt" type="number"></label><label>RACM cu ft (off-component) <input name="cuft" type="number"></label><label>Work start date <input name="startDate" type="date"></label><label>Notice filed date <input name="noticeDate" type="date"></label><button>Add</button></form></section>
+</main><script>window.CFG={"entities": "projects", "fields": [["state","State","text"],["client", "Client", "text"], ["kind", "Type (renovation/demolition)", "text"], ["sqft", "RACM sq ft", "number"], ["linearFt", "RACM linear ft (pipe)", "number"], ["cuft", "RACM cu ft (off-component)", "number"], ["startDate", "Work start date", "date"], ["noticeDate", "Notice filed date", "date"]], "checklist": [["survey", "Asbestos survey on file / on site"], ["notice", "Written notification filed"], ["quantities", "Quantities verified (update if \u00b120%)"], ["workplan", "Work-practice plan ready"], ["disposal", "Disposal / manifest arranged"]]};</script><script src="/src/app.js" defer></script></body></html>
